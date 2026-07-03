@@ -1,0 +1,22 @@
+{
+  "name": "hugwars",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "HugWars: Grand Collection — an open-ended collectible-toy trading sim about hunting, grading, and assembling grail toys.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
