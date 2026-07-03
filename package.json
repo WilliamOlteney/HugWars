@@ -1,9 +1,9 @@
 {
-  "name": "toy-wars",
+  "name": "hugwars",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Toy Wars — a Drug Wars-style turn-based arbitrage game about flipping collectible toys.",
+  "description": "HugWars: Grand Collection — an open-ended collectible-toy trading sim about hunting, grading, and assembling grail toys.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

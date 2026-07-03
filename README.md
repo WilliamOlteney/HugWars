@@ -1,59 +1,82 @@
-# 🧸 Toy Wars — Collectible Arbitrage
+# 🧸 HugWars: Grand Collection
 
-A web-based, turn-based strategy game built with **React + Vite**. It's a
-re-themed homage to the classic *Drug Wars*: instead of contraband, you flip
-**collectible toys** — Beanie Babies, Funko Pops, vintage Barbies, trading
-cards, model trains and more — across markets, buying low and selling high.
+An open-ended, web-based collectible-toy trading sim built with **React + Vite**.
+It started life as a *Drug Wars*-style buy-low/sell-high game and grew into
+something of its own: a game about the *culture* of collecting — condition,
+authenticity, rarity, hype, and the thrill of the hunt.
 
-## The premise
+You crisscross the United States hunting deals, judging every item's condition
+and authenticity, grading and restoring your finds, riding hype cycles, and
+winning auctions — all to assemble **The Grand Collection**: one of every
+legendary grail toy, in the condition it deserves.
 
-Uncle Sal fronted you **$2,000** and saddled you with a **$5,500 loan at 10%
-daily interest**. You have **30 days** to travel between six markets, ride the
-booms and busts of the collectibles trade, and pay him back. Whatever net worth
-you have left at the end is your score.
+## The goal
 
-## Gameplay
+There's no debt clock. The game is open-ended, and you win by **enshrining all
+8 grail toys** in the Grand Collection, each meeting its required condition
+(and, for some, a minimum grade). Retire any time to tally your net worth and
+rank.
 
-- **Buy & sell** toys whose prices fluctuate each day at each market.
-- **Price spikes & crashes** — a toy can go viral and 5× overnight, or get
-  flooded with counterfeits and crater.
-- **Travel** between markets (Flea Market, Comic Convention, Online Auction,
-  Toy Fair, Garage Sales, Collectors Expo). Each trip costs one day.
-- **Random events** on the road: customs seizures, muggings, lucky storage-unit
-  finds, and windfalls.
-- **Bank** your cash to earn interest and keep it safe, and **pay down your
-  loan** before the interest buries you.
-- **Display-case capacity** limits how much you can carry — upgrade it when the
-  chance appears.
+## Systems
+
+- **🛒 A living market of individual items.** Every listing is a distinct object
+  with its own condition, rarity, and asking price. A "guide value" tells you
+  the fair price so you can spot a `STEAL` — or an `OVERPRICED` dud.
+- **💎 Condition & grading.** Items range from *Poor* to *Sealed*, each a big
+  value multiplier. Send pristine finds to a grading service (they come back
+  after a couple of days with a 1–10 grade that can multiply value up to 5×).
+- **🕵️ Fakes & authentication.** Some listings are counterfeit and priced to
+  tempt. Pay to authenticate before buying, or get burned when you try to sell,
+  grade, or enshrine a fake.
+- **🔧 Restoration.** Buy rough items cheap and restore them up a condition tier.
+- **🔨 Auctions.** Grails and rares go under the hammer — bid above the hidden
+  rival max to win, but don't overpay.
+- **🤝 Haggling.** Make an offer on any listing; lowball too hard and the seller
+  walks.
+- **📡 Hype cycles.** A news "Hype Radar" telegraphs incoming trends (a movie
+  drop, a reissue glut) a day or two before they move prices, so you can
+  anticipate and pre-buy.
+- **✈️ A US map.** Fly between 10 cities, each with its own specialties; airfare
+  scales with distance.
+- **⭐ Leveling & perks.** Earn XP from flips, grades, and enshrinements. Level
+  up to pick perks (Sharp Eye, Negotiator, Master Restorer, Frequent Flyer,
+  Connoisseur, Grading Insider, Big Case, Trendsetter) that bend the game your
+  way.
 
 ## Running locally
 
 ```bash
 npm install
-npm run dev      # start the dev server
+npm run dev      # start the dev server (default http://localhost:5173)
 npm run build    # production build
 npm run preview  # preview the production build
-npm test         # run the game-logic unit tests (Vitest)
+npm test         # run the game-engine unit tests (Vitest)
 ```
-
-Then open the printed local URL (default http://localhost:5173).
 
 ## Project structure
 
 ```
 src/
-  main.jsx           # React entry point
-  App.jsx            # UI: header, market, travel, bank, log, screens
-  styles.css         # Retro-terminal-meets-modern styling
+  main.jsx              # React entry point
+  App.jsx               # Orchestrator: tabs, modals, action wiring
+  styles.css            # Retro-terminal-meets-modern styling
   game/
-    data.js          # Static config: items, locations, tuning constants
-    logic.js         # Pure game engine (buy/sell/travel/events/scoring)
-    logic.test.js    # Unit tests for the engine
+    data.js             # Static data: toys, cities, grails, perks, tuning
+    logic.js            # Pure game engine (never mutates state)
+    logic.test.js       # Unit tests for the engine
+  components/
+    ui.jsx              # Header + shared bits (badges, formatters)
+    Market.jsx          # Listings & auction cards
+    Case.jsx            # Your inventory: sell / grade / restore / enshrine
+    Collection.jsx      # The Grand Collection tracker (win condition)
+    Sidebar.jsx         # Level/perks, Hype Radar, travel, log
+    Modals.jsx          # Haggle, auction bidding, level-up perk choice
+    Screens.jsx         # Title & game-over screens
 ```
 
-The game engine in `src/game/logic.js` is pure (no React) and never mutates
-state, which keeps it easy to reason about and unit test.
+The engine in `src/game/logic.js` is pure (no React) and never mutates its
+input state, which keeps it easy to reason about and unit test (27 tests).
 
 ---
 
-*A parody homage to a classic. All flips, no felonies.*
+*A parody homage that grew its own game. All hunts, no felonies.*
